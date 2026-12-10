@@ -116,6 +116,11 @@ video::cue(.learned){color:#ffb38a}
  #localization .stat span{display:block;line-height:1.35;margin-top:4px}
 }
 figure.fig video{cursor:pointer}
+.cr-text{max-width:820px}
+.cr-text .points{columns:2;column-gap:36px}
+.cr-text .points li{break-inside:avoid}
+.cr-gallery{grid-template-columns:repeat(3,1fr);margin-top:26px}
+@media (max-width:820px){.cr-text .points{columns:1}.cr-gallery{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -234,7 +239,7 @@ figure.fig video{cursor:pointer}
   <p class="tag">Teaching · NYU Tandon</p>
   <h2>The robot for ROB-UY 3303 Robot Motion and Planning</h2>
   <p class="meta">Fall 2026 · Course Assistant for Prof. Chris Clark</p>
-  <div class="grid2">
+  <div class="cr-text">
     <div class="text">
       <p>I designed the robot that every team in the course builds and programs during the semester: a differential-drive platform with wheel encoders, an IMU and a 360° LiDAR, run by an ESP32 that students control over WiFi from a Python GUI.</p>
       <ul class="points">
@@ -244,10 +249,10 @@ figure.fig video{cursor:pointer}
         <li>Designed and delivered 15 kits, one per team, for about 30 students.</li>
       </ul>
     </div>
-    <figure class="fig"><img src="assets/course_robot_assembled.jpg" alt="Assembled course robot"><figcaption>The assembled robot.</figcaption></figure>
   </div>
-  <p class="sub inline">From the assembly manual</p>
-  <div class="gallery">
+  
+  <div class="gallery cr-gallery">
+    <figure class="fig"><img src="assets/course_robot_assembled.jpg" alt="Assembled course robot"><figcaption>The assembled robot.</figcaption></figure>
     <figure class="fig"><img src="assets/course_robot_internals.jpg" alt="Robot internals"><figcaption>Inside the chassis, from the assembly manual.</figcaption></figure>
     <figure class="fig"><img class="contain" src="assets/course_robot_gui.jpg" alt="Control GUI"><figcaption>Control GUI with live LiDAR scan.</figcaption></figure>
   </div>
