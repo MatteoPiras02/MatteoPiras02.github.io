@@ -78,6 +78,13 @@ footer a{color:var(--ink)}
 .grid2 .stats{margin:4px 0 0}
 .more-text{max-width:740px;margin-top:24px}
 .more-text p{margin:0 0 16px}
+video::cue{background:rgba(0,0,0,.65);color:#fff;font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:22px}
+video::cue(.learned){color:#ffb38a}
+.sub{font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent);margin:44px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.more-content .more-text{margin-top:12px}
+.g3,.g4{display:grid;gap:18px;margin-top:18px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.g3 .fig,.g4 .fig{min-width:0}.g3 .fig video,.g4 .fig video{aspect-ratio:16/9;max-height:none;object-fit:cover}
+@media (max-width:820px){.g3,.g4{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -119,7 +126,7 @@ footer a{color:var(--ink)}
     </div>
     <div class="trio">
       <figure class="fig"><video src="assets/astra_stand.webm" poster="assets/astra_stand_poster.jpg" autoplay muted loop playsinline controls></video><figcaption>Standing up and controlling body roll, pitch and yaw.</figcaption></figure>
-      <figure class="fig"><video src="assets/astra_turn.webm" poster="assets/astra_turn_poster.jpg" autoplay muted loop playsinline controls></video><figcaption>Turning in place.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_supermimic_walk.webm" poster="assets/astra_supermimic_walk_poster.jpg" autoplay muted loop playsinline controls></video><figcaption>Learned policy (SuperMimic) walking.</figcaption></figure>
       <figure class="fig"><video src="assets/astra_curve.webm" poster="assets/astra_curve_poster.jpg" autoplay muted loop playsinline controls></video><figcaption>Trotting along a curved path.</figcaption></figure>
     </div>
   </div>
@@ -140,9 +147,9 @@ footer a{color:var(--ink)}
     </div>
   </div>
   <div id="astra-more" class="more-content">
+    <p class="sub">Hardware and actuators</p>
     <div class="more-text">
       <p>The structural parts are printed in PPA-CF, a carbon-fiber-reinforced engineering polymer, with TPU feet, and the cycloidal disks in each actuator are custom-machined.</p>
-      <p>I also wrote the control software, with safety monitoring built in from the start, and a physics simulation of the robot that I validated against the real hardware.</p>
     </div>
     <div class="gallery">
       <figure class="fig"><img class="contain dark" src="assets/actuator_cad.jpg" alt="Actuator CAD, first and second version"><figcaption>Actuator, first and second design iteration.</figcaption></figure>
@@ -153,10 +160,29 @@ footer a{color:var(--ink)}
       <figure class="fig"><img class="contain" src="assets/plot_position.jpg" alt="Position tracking plot"><figcaption>Actuator position tracking: commanded vs. measured.</figcaption></figure>
       <figure class="fig"><img class="contain" src="assets/plot_torque.jpg" alt="Torque linearity plot"><figcaption>Static torque: measured vs. commanded.</figcaption></figure>
     </div>
-    <div class="gallery">
+
+    <p class="sub">Learning-based control</p>
+    <div class="more-text">
+      <p>Alongside the hand-tuned gaits, we are training learned locomotion policies for Astra. We first identified the real actuators with PACE, fitting the simulator's joint friction, inertia and delay to hardware measurements. A standard PPO policy trained in that simulator stood on a hard floor but tipped over on soft foam.</p>
+      <p>SuperMimic, which learns to imitate Astra's own recorded gaits through a learned world model, held its stance and walked on both foam and hard floor. The biggest gains came from modelling the real robot (19 kg, centre of mass 4 cm back), not from reward tuning.</p>
+    </div>
+    <div class="g3">
+      <figure class="fig"><video src="assets/astra_pace_leg.webm" poster="assets/astra_pace_leg_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>Actuator identification (PACE): chirp excitation on one leg.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_ppo_foam_fail.webm" poster="assets/astra_ppo_foam_fail_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>PPO policy on foam: tips over.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_supermimic_foam.webm" poster="assets/astra_supermimic_foam_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>SuperMimic policy on foam: walks.</figcaption></figure>
+    </div>
+
+    <p class="sub">Motion and tests</p>
+    <div class="more-text">
+      <p>I also wrote the control software, with safety monitoring built in from the start, and a physics simulation of the robot that I validated against the real hardware.</p>
+    </div>
+    <div class="g4">
       <figure class="fig"><video src="assets/astra_backward.mp4" poster="assets/astra_backward_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>Walking backward.</figcaption></figure>
       <figure class="fig"><video src="assets/astra_left.mp4" poster="assets/astra_left_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>Moving sideways to the left.</figcaption></figure>
       <figure class="fig"><video src="assets/astra_right.mp4" poster="assets/astra_right_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>Moving sideways to the right.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_turn.webm" poster="assets/astra_turn_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>Turning in place.</figcaption></figure>
+    </div>
+    <div class="g4">
       <figure class="fig"><video src="assets/astra_assembly.mp4" poster="assets/astra_assembly_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>Assembling the robot.</figcaption></figure>
       <figure class="fig"><video src="assets/leg_ik.mp4" poster="assets/leg_ik_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>Single-leg test: inverse kinematics along x, y and z.</figcaption></figure>
       <figure class="fig"><video src="assets/actuator_accuracy.mp4" poster="assets/actuator_accuracy_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>Actuator test: position accuracy after 10 revolutions.</figcaption></figure>
@@ -263,6 +289,31 @@ footer a{color:var(--ink)}
 })();
 </script>
 
+<script>
+(function () {
+  document.querySelectorAll('figure.fig video').forEach(function (v) {
+    var cap = v.parentElement.querySelector('figcaption');
+    if (!cap || !v.addTextTrack || typeof VTTCue === 'undefined') return;
+    var text = cap.textContent.trim();
+    var learned = /SuperMimic|learned policy/i.test(text);
+    var t = v.addTextTrack('captions', 'Description', 'en');
+    var c = new VTTCue(0, 1e6, learned ? '<c.learned>' + text + '</c>' : text);
+    c.line = 0; c.snapToLines = true;
+    t.addCue(c); t.mode = 'hidden';
+    v.addEventListener('webkitbeginfullscreen', function () { t.mode = 'showing'; });
+    v.addEventListener('webkitendfullscreen', function () { t.mode = 'hidden'; });
+    v._descTrack = t;
+  });
+  function sync() {
+    var fs = document.fullscreenElement || document.webkitFullscreenElement;
+    document.querySelectorAll('figure.fig video').forEach(function (v) {
+      if (v._descTrack) v._descTrack.mode = (fs === v) ? 'showing' : 'hidden';
+    });
+  }
+  document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('webkitfullscreenchange', sync);
+})();
+</script>
 <script data-goatcounter="https://matteopiras.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
