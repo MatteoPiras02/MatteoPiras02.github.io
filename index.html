@@ -100,12 +100,28 @@ video::cue(.learned){color:#ffb38a}
 .grid2.vert .fig video.video-padova{height:310px}
 .grid2.vert figcaption{max-width:280px;align-self:flex-start}
 @media (max-width:820px){.grid2.vert{grid-template-columns:1fr;gap:24px}.grid2.vert .fig video{height:380px!important}.grid2.vert figcaption{max-width:none}}
+.grid2.vert .text .meta{margin-bottom:22px}
+.sub.inline{border-top:0;padding-top:0;margin:40px 0 0}
+.sub.inline+.gallery{margin-top:14px}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:600 14px/1 inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+@media (max-width:820px){
+ .menu-btn{display:inline-block}
+ nav .wrap{position:relative}
+ nav ul{position:absolute;top:58px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 28px 12px}
+ nav.open ul{display:flex}
+ nav ul a{display:block;padding:10px 0;font-size:16px;color:var(--ink)}
+ #localization .stats{grid-template-columns:repeat(3,1fr);gap:10px}
+ #localization .stat{padding:12px}
+ #localization .stat b{font-size:20px}
+ #localization .stat span{display:block;line-height:1.35;margin-top:4px}
+}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
   <a class="name" href="#top">Matteo Piras</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-label="Open menu">Menu</button>
   <ul>
     <li><a href="#astra">Astra</a></li>
     <li><a href="#course-robot">Course Robot</a></li>
@@ -229,6 +245,7 @@ video::cue(.learned){color:#ffb38a}
     </div>
     <figure class="fig"><img src="assets/course_robot_assembled.jpg" alt="Assembled course robot"><figcaption>The assembled robot.</figcaption></figure>
   </div>
+  <p class="sub inline">From the assembly manual</p>
   <div class="gallery">
     <figure class="fig"><img src="assets/course_robot_internals.jpg" alt="Robot internals"><figcaption>Inside the chassis, from the assembly manual.</figcaption></figure>
     <figure class="fig"><img class="contain" src="assets/course_robot_gui.jpg" alt="Control GUI"><figcaption>Control GUI with live LiDAR scan.</figcaption></figure>
@@ -236,11 +253,12 @@ video::cue(.learned){color:#ffb38a}
 </div></section>
 
 <section class="project" id="localization"><div class="wrap">
-  <p class="tag">Course project · NYU Tandon</p>
-  <h2>Localization and coverage for an autonomous cleaning robot</h2>
-  <p class="meta">Spring 2026</p>
   <div class="grid2 vert">
     <div class="text">
+      <p class="tag">Course project · NYU Tandon</p>
+      <h2>Localization and coverage for an autonomous cleaning robot</h2>
+      <p class="meta">Spring 2026</p>
+
       <p>A localization system for a small differential-drive robot in a known indoor map. Wheel-encoder and gyroscope odometry is corrected by a particle filter that compares LiDAR distances with the walls expected from the map. The position estimate then drives a coverage path across the room.</p>
       <div class="stats">
         <div class="stat"><b>2.90 cm</b><span>mean localization error</span></div>
@@ -253,16 +271,18 @@ video::cue(.learned){color:#ffb38a}
 </div></section>
 
 <section class="project" id="padova"><div class="wrap">
-  <p class="tag">B.S. thesis · University of Padua</p>
-  <h2>Bio-inspired quadruped, and the two before it</h2>
-  <p class="meta">2024 – 2025</p>
   <div class="grid2 vert">
     <div class="text">
+      <p class="tag">B.S. thesis · University of Padua</p>
+      <h2>Bio-inspired quadruped, and the two before it</h2>
+      <p class="meta">2024 – 2025</p>
+
       <p>My bachelor's thesis robot was the third quadruped I built, after two earlier personal prototypes. Its leg design and gait were inspired by animal biomechanics.</p>
       <p>I implemented the inverse kinematics in C on a Raspberry Pi, with posture and balance control on an Arduino. Each robot taught me something that went into the next one, and the lessons from all three shaped Astra.</p>
     </div>
     <figure class="fig"><video class="video-padova" src="assets/padova_quadruped.mp4" poster="assets/padova_quadruped_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>The thesis quadruped.</figcaption></figure>
   </div>
+  <p class="sub inline">From the thesis</p>
   <div class="gallery">
     <figure class="fig"><img class="contain" src="assets/thesis_poses.jpg" alt="Seated and standing poses"><figcaption>Seated and standing poses, side and front view.</figcaption></figure>
     <figure class="fig"><img class="contain" src="assets/thesis_ik.jpg" alt="Leg inverse kinematics geometry"><figcaption>Leg inverse kinematics: geometry in the two planes.</figcaption></figure>
@@ -328,6 +348,19 @@ video::cue(.learned){color:#ffb38a}
   }
   document.addEventListener('fullscreenchange', sync);
   document.addEventListener('webkitfullscreenchange', sync);
+})();
+</script>
+<script>
+(function () {
+  var nav = document.querySelector('nav'), b = nav && nav.querySelector('.menu-btn');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    var o = nav.classList.toggle('open');
+    b.setAttribute('aria-expanded', o); b.textContent = o ? 'Close' : 'Menu';
+  });
+  nav.querySelectorAll('ul a').forEach(function (a) {
+    a.addEventListener('click', function () { nav.classList.remove('open'); b.setAttribute('aria-expanded', false); b.textContent = 'Menu'; });
+  });
 })();
 </script>
 <script data-goatcounter="https://matteopiras.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
