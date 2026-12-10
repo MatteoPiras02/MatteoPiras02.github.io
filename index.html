@@ -135,6 +135,7 @@ figure.fig video{cursor:pointer}
  .more-content .gallery,.m-collapse .gallery,.cr-gallery{grid-template-columns:1fr 1fr!important;gap:12px}
  .more-content .gallery .fig figcaption,.m-collapse .fig figcaption{font-size:12px}
  #astra:not(.m-open) .trio .fig:not(:nth-child(2)){display:none}
+ section:not(.m-open) .m-hide{display:none}
  .more-content .gallery .fig:last-child:nth-child(odd),.m-collapse .gallery .fig:last-child:nth-child(odd),.cr-gallery .fig:last-child:nth-child(odd){grid-column:1/-1}
 }
 </style>
@@ -187,8 +188,8 @@ figure.fig video{cursor:pointer}
   <div class="grid2">
     <div class="text">
       <p>Astra is a 12-degree-of-freedom, 19 kg quadruped I am designing and building on my own, from the actuators to the control software, to run, jump and eventually backflip, at about a third of the cost of a comparable commercial robot.</p>
-      <p>Everything on Astra is designed and manufactured from scratch. Every joint is driven by a custom brushless actuator with a 10:1 cycloidal reducer, giving the torque, speed and backdrivability dynamic motion needs.</p>
-      <p>Astra now stands up on its own, controls its body roll, pitch and yaw, and walks forward, backward, sideways and along curved paths, and has started walking with a learned policy. Next come dynamic gaits: running, jumping and backflips.</p>
+      <p class="m-hide">Everything on Astra is designed and manufactured from scratch. Every joint is driven by a custom brushless actuator with a 10:1 cycloidal reducer, giving the torque, speed and backdrivability dynamic motion needs.</p>
+      <p class="m-hide">Astra now stands up on its own, controls its body roll, pitch and yaw, and walks forward, backward, sideways and along curved paths, and has started walking with a learned policy. Next come dynamic gaits: running, jumping and backflips.</p>
     </div>
     <div>
       <div class="stats">
@@ -259,7 +260,7 @@ figure.fig video{cursor:pointer}
   <div class="cr-text">
     <div class="text">
       <p>I designed the robot that every team in the course builds and programs during the semester: a differential-drive platform with wheel encoders, an IMU and a 360° LiDAR, run by an ESP32 that students control over WiFi from a Python GUI.</p>
-      <ul class="points">
+      <ul class="points m-hide">
         <li>Designed the chassis and electronics layout for easy assembly by students.</li>
         <li>Wrote the ESP32 firmware and the Python control and telemetry GUI.</li>
         <li>Wrote a 19-page illustrated assembly manual.</li>
@@ -309,7 +310,7 @@ figure.fig video{cursor:pointer}
       <p class="meta">2024 – 2025</p>
 
       <p>My bachelor's thesis robot was the third quadruped I built, after two earlier personal prototypes. Its leg design and gait were inspired by animal biomechanics.</p>
-      <p>I implemented the inverse kinematics in C on a Raspberry Pi, with posture and balance control on an Arduino. Each robot taught me something that went into the next one, and the lessons from all three shaped Astra.</p>
+      <p class="m-hide">I implemented the inverse kinematics in C on a Raspberry Pi, with posture and balance control on an Arduino. Each robot taught me something that went into the next one, and the lessons from all three shaped Astra.</p>
     </div>
     <figure class="fig"><video class="video-padova" src="assets/padova_quadruped.mp4" data-poster="assets/padova_quadruped_poster.jpg" muted loop playsinline preload="none"></video><figcaption>The thesis quadruped.</figcaption></figure>
   </div>
@@ -337,7 +338,7 @@ figure.fig video{cursor:pointer}
     <div class="text">
       <p>A four-player arcade tank game built around an Arduino Mega, with custom 4-axis joystick controllers on SPI, a colour screen driven over NTSC, two-channel audio and a coin acceptor.</p>
       <p>I did the mechanical design of the whole system: the arcade cabinet, the four controllers with their 4-axis joysticks, and the coin acceptor.</p>
-      <p>I also built the coin acceptor. A dedicated Arduino UNO times how long each coin interrupts two laser beams, one read by a phototransistor and one by a photoresistor, and classifies quarters, nickels and dimes by diameter; a servo routes each coin to the accepted-coins box or back out through the ejection slot.</p>
+      <p class="m-hide">I also built the coin acceptor. A dedicated Arduino UNO times how long each coin interrupts two laser beams, one read by a phototransistor and one by a photoresistor, and classifies quarters, nickels and dimes by diameter; a servo routes each coin to the accepted-coins box or back out through the ejection slot.</p>
       <div class="stats">
         <div class="stat"><b>91.3%</b><span>coin accuracy, 137 of 150</span></div>
         <div class="stat"><b>3</b><span>coin types</span></div>
