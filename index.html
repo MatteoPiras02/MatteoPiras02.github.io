@@ -115,6 +115,7 @@ video::cue(.learned){color:#ffb38a}
  #localization .stat b{font-size:20px}
  #localization .stat span{display:block;line-height:1.35;margin-top:4px}
 }
+figure.fig video{cursor:pointer}
 </style>
 </head>
 <body>
@@ -135,7 +136,7 @@ video::cue(.learned){color:#ffb38a}
   <h1>Matteo Piras</h1>
   <p class="lead">Mechatronics and robotics engineer, M.S. at NYU Tandon (December 2026). I work across mechanical design, electronics and control.</p>
   <div class="btns">
-    <a class="btn primary" href="assets/Matteo_Piras_Resume.pdf" data-goatcounter-click="resume-pdf" data-goatcounter-title="Resume PDF">Resume (PDF)</a>
+    <a class="btn primary" href="assets/Matteo_Piras_Resume.pdf?v=2" data-goatcounter-click="resume-pdf" data-goatcounter-title="Resume PDF">Resume (PDF)</a>
     <a class="btn" href="mailto:mp7471@nyu.edu">mp7471@nyu.edu</a>
   </div>
   <div class="facts">
@@ -152,25 +153,25 @@ video::cue(.learned){color:#ffb38a}
   <p class="meta">December 2025 – present · CREO Lab, NYU · Advisor: Prof. Chris Clark · Co-advisor: Prof. Ludovic Righetti</p>
   <div class="main-media">
     <div class="duo">
-      <figure class="fig"><video src="assets/astra_walk.mp4" poster="assets/astra_walk_poster.jpg" autoplay muted loop playsinline controls></video><figcaption>Walking forward.</figcaption></figure>
-      <figure class="fig"><video class="video-wide" src="assets/astra_drop_compare.webm?v=3" poster="assets/astra_drop_compare_poster.jpg?v=2" autoplay muted loop playsinline controls></video><figcaption>Drop comparison: PID bounce (left) vs. active braking (right).</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_walk.mp4" poster="assets/astra_walk_poster.jpg" autoplay muted loop playsinline></video><figcaption>Walking forward.</figcaption></figure>
+      <figure class="fig"><video class="video-wide" src="assets/astra_drop_compare.webm?v=3" poster="assets/astra_drop_compare_poster.jpg?v=2" autoplay muted loop playsinline></video><figcaption>Drop comparison: PID bounce (left) vs. active braking (right).</figcaption></figure>
     </div>
     <div class="trio">
-      <figure class="fig"><video src="assets/astra_stand.webm?v=2" poster="assets/astra_stand_poster.jpg" autoplay muted loop playsinline controls></video><figcaption>Standing up and controlling body roll, pitch and yaw.</figcaption></figure>
-      <figure class="fig"><video src="assets/astra_supermimic_walk.webm?v=2" poster="assets/astra_supermimic_walk_poster.jpg?v=2" autoplay muted loop playsinline controls></video><figcaption>Learned policy (SuperMimic) walking.</figcaption></figure>
-      <figure class="fig"><video src="assets/astra_curve.webm?v=2" poster="assets/astra_curve_poster.jpg" autoplay muted loop playsinline controls></video><figcaption>Trotting along a curved path.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_stand.webm?v=2" poster="assets/astra_stand_poster.jpg" autoplay muted loop playsinline></video><figcaption>Standing up and controlling body roll, pitch and yaw.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_supermimic_walk.webm?v=2" poster="assets/astra_supermimic_walk_poster.jpg?v=2" autoplay muted loop playsinline></video><figcaption>Learned policy (SuperMimic) walking.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_curve.webm?v=2" poster="assets/astra_curve_poster.jpg" autoplay muted loop playsinline></video><figcaption>Trotting along a curved path.</figcaption></figure>
     </div>
   </div>
   <div class="grid2">
     <div class="text">
-      <p>Astra is a 12-degree-of-freedom, ~17 kg quadruped I am designing and building on my own, from the actuators to the control software, to run, jump and eventually backflip, at about a third of the cost of a comparable commercial robot.</p>
+      <p>Astra is a 12-degree-of-freedom, ~19 kg quadruped I am designing and building on my own, from the actuators to the control software, to run, jump and eventually backflip, at about a third of the cost of a comparable commercial robot.</p>
       <p>Everything on Astra is designed and manufactured from scratch. Every joint is driven by a custom brushless actuator with a 10:1 cycloidal reducer, giving the torque, speed and backdrivability dynamic motion needs.</p>
       <p>Astra now stands up on its own, controls its body roll, pitch and yaw, and walks forward, backward, sideways and along curved paths, and has started walking with a learned policy. Next come dynamic gaits: running, jumping and backflips.</p>
     </div>
     <div>
       <div class="stats">
         <div class="stat"><b>12</b><span>actuated joints</span></div>
-        <div class="stat"><b>~17 kg</b><span>total mass</span></div>
+        <div class="stat"><b>~19 kg</b><span>total mass</span></div>
         <div class="stat"><b>10:1</b><span>cycloidal reduction</span></div>
         <div class="stat"><b>0.006°</b><span>mean static position error</span></div>
         <div class="stat"><b>30–40 Nm</b><span>peak torque</span></div>
@@ -196,12 +197,12 @@ video::cue(.learned){color:#ffb38a}
     <p class="sub">Learning-based control</p>
     <div class="more-text">
       <p>Alongside the hand-tuned gaits, we are training learned locomotion policies for Astra. We first identified the real actuators with PACE, fitting the simulator's joint friction, inertia and delay to hardware measurements. A standard PPO policy trained in that simulator stood on a hard floor but tipped over on soft foam.</p>
-      <p>SuperMimic, which learns to imitate Astra's own recorded gaits through a learned world model, held its stance and walked on both foam and hard floor. The biggest gains came from modelling the real robot (19 kg, centre of mass 4 cm back), not from reward tuning.</p>
+      <p>SuperMimic, which learns to imitate Astra's own recorded gaits through a learned world model, held its stance and walked on both foam and hard floor. The biggest gains came from modelling the real robot, including its rear-heavy centre of mass, not from reward tuning.</p>
     </div>
     <div class="g3">
-      <figure class="fig"><video src="assets/astra_pace_leg.webm" poster="assets/astra_pace_leg_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>Actuator identification (PACE): chirp excitation on one leg.</figcaption></figure>
-      <figure class="fig"><video src="assets/astra_ppo_foam_fail.webm" poster="assets/astra_ppo_foam_fail_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>PPO policy on foam: tips over.</figcaption></figure>
-      <figure class="fig"><video src="assets/astra_supermimic_foam.webm" poster="assets/astra_supermimic_foam_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>SuperMimic policy on foam: walks.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_pace_leg.webm" poster="assets/astra_pace_leg_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Actuator identification (PACE): chirp excitation on one leg.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_ppo_foam_fail.webm" poster="assets/astra_ppo_foam_fail_poster.jpg" muted loop playsinline preload="none"></video><figcaption>PPO policy on foam: tips over.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_supermimic_foam.webm" poster="assets/astra_supermimic_foam_poster.jpg" muted loop playsinline preload="none"></video><figcaption>SuperMimic policy on foam: walks.</figcaption></figure>
     </div>
 
     <p class="sub">Motion and tests</p>
@@ -209,16 +210,16 @@ video::cue(.learned){color:#ffb38a}
       <p>I also wrote the control software, with safety monitoring built in from the start, and a physics simulation of the robot that I validated against the real hardware.</p>
     </div>
     <div class="g4">
-      <figure class="fig"><video src="assets/astra_backward.mp4" poster="assets/astra_backward_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>Walking backward.</figcaption></figure>
-      <figure class="fig"><video src="assets/astra_left.mp4" poster="assets/astra_left_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>Moving sideways to the left.</figcaption></figure>
-      <figure class="fig"><video src="assets/astra_right.mp4" poster="assets/astra_right_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>Moving sideways to the right.</figcaption></figure>
-      <figure class="fig"><video src="assets/astra_turn.webm?v=2" poster="assets/astra_turn_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>Turning in place.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_backward.mp4" poster="assets/astra_backward_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Walking backward.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_left.mp4" poster="assets/astra_left_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Moving sideways to the left.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_right.mp4" poster="assets/astra_right_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Moving sideways to the right.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_turn.webm?v=2" poster="assets/astra_turn_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Turning in place.</figcaption></figure>
     </div>
     <div class="g4">
-      <figure class="fig"><video src="assets/astra_assembly.mp4" poster="assets/astra_assembly_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>Assembling the robot.</figcaption></figure>
-      <figure class="fig"><video src="assets/leg_ik.mp4" poster="assets/leg_ik_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>Single-leg test: inverse kinematics along x, y and z.</figcaption></figure>
-      <figure class="fig"><video src="assets/actuator_accuracy.mp4" poster="assets/actuator_accuracy_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>Actuator test: position accuracy after 10 revolutions.</figcaption></figure>
-      <figure class="fig"><video src="assets/actuator_speed.mp4" poster="assets/actuator_speed_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>Actuator test: speed.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_assembly.mp4" poster="assets/astra_assembly_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Assembling the robot.</figcaption></figure>
+      <figure class="fig"><video src="assets/leg_ik.mp4" poster="assets/leg_ik_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Single-leg test: inverse kinematics along x, y and z.</figcaption></figure>
+      <figure class="fig"><video src="assets/actuator_accuracy.mp4" poster="assets/actuator_accuracy_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Actuator test: position accuracy after 10 revolutions.</figcaption></figure>
+      <figure class="fig"><video src="assets/actuator_speed.mp4" poster="assets/actuator_speed_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Actuator test: speed.</figcaption></figure>
     </div>
   </div>
   <div class="more-wrap">
@@ -266,7 +267,7 @@ video::cue(.learned){color:#ffb38a}
         <div class="stat"><b>~70%</b><span>coverage in about 2 min</span></div>
       </div>
     </div>
-    <figure class="fig"><video class="video-loc" src="assets/localization.mp4" poster="assets/localization_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>Full coverage run: live GUI with the map and position estimate (top), the robot seen from above (bottom).</figcaption></figure>
+    <figure class="fig"><video class="video-loc" src="assets/localization.mp4" poster="assets/localization_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Full coverage run: live GUI with the map and position estimate (top), the robot seen from above (bottom).</figcaption></figure>
   </div>
 </div></section>
 
@@ -280,7 +281,7 @@ video::cue(.learned){color:#ffb38a}
       <p>My bachelor's thesis robot was the third quadruped I built, after two earlier personal prototypes. Its leg design and gait were inspired by animal biomechanics.</p>
       <p>I implemented the inverse kinematics in C on a Raspberry Pi, with posture and balance control on an Arduino. Each robot taught me something that went into the next one, and the lessons from all three shaped Astra.</p>
     </div>
-    <figure class="fig"><video class="video-padova" src="assets/padova_quadruped.mp4" poster="assets/padova_quadruped_poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>The thesis quadruped.</figcaption></figure>
+    <figure class="fig"><video class="video-padova" src="assets/padova_quadruped.mp4" poster="assets/padova_quadruped_poster.jpg" muted loop playsinline preload="none"></video><figcaption>The thesis quadruped.</figcaption></figure>
   </div>
   <p class="sub inline">From the thesis</p>
   <div class="gallery">
@@ -304,7 +305,7 @@ video::cue(.learned){color:#ffb38a}
 </div></section>
 
 <footer><div class="wrap">
-  Matteo Piras · New York, NY · <a href="mailto:mp7471@nyu.edu">mp7471@nyu.edu</a> · <a href="assets/Matteo_Piras_Resume.pdf" data-goatcounter-click="resume-pdf" data-goatcounter-title="Resume PDF">Resume</a>
+  Matteo Piras · New York, NY · <a href="mailto:mp7471@nyu.edu">mp7471@nyu.edu</a> · <a href="assets/Matteo_Piras_Resume.pdf?v=2" data-goatcounter-click="resume-pdf" data-goatcounter-title="Resume PDF">Resume</a>
 </div></footer>
 
 <script>
@@ -360,6 +361,32 @@ video::cue(.learned){color:#ffb38a}
   });
   nav.querySelectorAll('ul a').forEach(function (a) {
     a.addEventListener('click', function () { nav.classList.remove('open'); b.setAttribute('aria-expanded', false); b.textContent = 'Menu'; });
+  });
+})();
+</script>
+<script>
+(function () {
+  var vids = document.querySelectorAll('figure.fig video');
+  vids.forEach(function (v) {
+    var t;
+    function hide() { clearTimeout(t); t = setTimeout(function () { if (!v.paused) v.controls = false; }, 3000); }
+    v.addEventListener('click', function () { if (!v.controls) { v.controls = true; hide(); } });
+    v.addEventListener('play', function () { if (v.controls) hide(); });
+    v.addEventListener('pause', function () { clearTimeout(t); });
+  });
+  if (!('IntersectionObserver' in window)) return;
+  var more = document.querySelectorAll('#astra-more video');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting && v.closest('.more-content.is-open')) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else if (!e.isIntersecting && !v.controls) v.pause();
+    });
+  }, { threshold: 0.35 });
+  more.forEach(function (v) { v.muted = true; io.observe(v); });
+  var btn = document.getElementById('astra-more-btn');
+  if (btn) btn.addEventListener('click', function () {
+    setTimeout(function () { more.forEach(function (v) { io.unobserve(v); io.observe(v); }); }, 50);
   });
 })();
 </script>
