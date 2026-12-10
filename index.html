@@ -165,13 +165,13 @@ figure.fig video{cursor:pointer}
   <p class="meta">December 2025 – present · CREO Lab, NYU · Advisor: Prof. Chris Clark · Co-advisor: Prof. Ludovic Righetti</p>
   <div class="main-media">
     <div class="duo">
-      <figure class="fig"><video src="assets/astra_walk.mp4" poster="assets/astra_walk_poster.jpg" autoplay muted loop playsinline></video><figcaption>Walking forward.</figcaption></figure>
-      <figure class="fig"><video class="video-wide" src="assets/astra_drop_compare.webm?v=3" poster="assets/astra_drop_compare_poster.jpg?v=2" autoplay muted loop playsinline></video><figcaption>Drop comparison: PID bounce (left) vs. active braking (right).</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_walk.webm" poster="assets/astra_walk_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Walking forward.</figcaption></figure>
+      <figure class="fig"><video class="video-wide" src="assets/astra_drop_compare.webm?v=3" poster="assets/astra_drop_compare_poster.jpg?v=2" muted loop playsinline preload="none"></video><figcaption>Drop comparison: PID bounce (left) vs. active braking (right).</figcaption></figure>
     </div>
     <div class="trio">
-      <figure class="fig"><video src="assets/astra_stand.webm?v=2" poster="assets/astra_stand_poster.jpg" autoplay muted loop playsinline></video><figcaption>Standing up and controlling body roll, pitch and yaw.</figcaption></figure>
-      <figure class="fig"><video src="assets/astra_supermimic_walk.webm?v=2" poster="assets/astra_supermimic_walk_poster.jpg?v=2" autoplay muted loop playsinline></video><figcaption>Learned policy (SuperMimic) walking.</figcaption></figure>
-      <figure class="fig"><video src="assets/astra_curve.webm?v=2" poster="assets/astra_curve_poster.jpg" autoplay muted loop playsinline></video><figcaption>Trotting along a curved path.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_stand.webm?v=2" poster="assets/astra_stand_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Standing up and controlling body roll, pitch and yaw.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_supermimic_walk.webm?v=2" poster="assets/astra_supermimic_walk_poster.jpg?v=2" muted loop playsinline preload="none"></video><figcaption>Learned policy (SuperMimic) walking.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_curve.webm?v=2" poster="assets/astra_curve_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Trotting along a curved path.</figcaption></figure>
     </div>
   </div>
   <div class="grid2">
@@ -197,13 +197,13 @@ figure.fig video{cursor:pointer}
       <p>The structural parts are printed in PPA-CF, a carbon-fiber-reinforced engineering polymer, with TPU feet, and the cycloidal disks in each actuator are custom-machined.</p>
     </div>
     <div class="gallery">
-      <figure class="fig"><img class="contain dark" src="assets/actuator_cad.jpg" alt="Actuator CAD, first and second version"><figcaption>Actuator, first and second design iteration.</figcaption></figure>
-      <figure class="fig"><img class="contain dark" src="assets/leg_cad.jpg" alt="Leg CAD"><figcaption>Leg assembly in Fusion 360.</figcaption></figure>
-      <figure class="fig"><img class="contain dark" src="assets/astra_cad.jpg" alt="Full Astra CAD model"><figcaption>The complete robot in CAD.</figcaption></figure>
+      <figure class="fig"><img loading="lazy" decoding="async" class="contain dark" src="assets/actuator_cad.jpg" alt="Actuator CAD, first and second version"><figcaption>Actuator, first and second design iteration.</figcaption></figure>
+      <figure class="fig"><img loading="lazy" decoding="async" class="contain dark" src="assets/leg_cad.jpg" alt="Leg CAD"><figcaption>Leg assembly in Fusion 360.</figcaption></figure>
+      <figure class="fig"><img loading="lazy" decoding="async" class="contain dark" src="assets/astra_cad.jpg" alt="Full Astra CAD model"><figcaption>The complete robot in CAD.</figcaption></figure>
     </div>
     <div class="gallery">
-      <figure class="fig"><img class="contain" src="assets/plot_position.jpg" alt="Position tracking plot"><figcaption>Actuator position tracking: commanded vs. measured.</figcaption></figure>
-      <figure class="fig"><img class="contain" src="assets/plot_torque.jpg" alt="Torque linearity plot"><figcaption>Static torque: measured vs. commanded.</figcaption></figure>
+      <figure class="fig"><img loading="lazy" decoding="async" class="contain" src="assets/plot_position.jpg" alt="Position tracking plot"><figcaption>Actuator position tracking: commanded vs. measured.</figcaption></figure>
+      <figure class="fig"><img loading="lazy" decoding="async" class="contain" src="assets/plot_torque.jpg" alt="Torque linearity plot"><figcaption>Static torque: measured vs. commanded.</figcaption></figure>
     </div>
 
     <p class="sub">Learning-based control</p>
@@ -212,9 +212,9 @@ figure.fig video{cursor:pointer}
       <p>SuperMimic, which learns to imitate Astra's own recorded gaits through a learned world model, held its stance and walked on both foam and hard floor. The biggest gains came from modelling the real robot, including its rear-heavy centre of mass, not from reward tuning.</p>
     </div>
     <div class="g3">
-      <figure class="fig"><video src="assets/astra_pace_leg.webm" poster="assets/astra_pace_leg_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Actuator identification (PACE): chirp excitation on one leg.</figcaption></figure>
-      <figure class="fig"><video src="assets/astra_ppo_foam_fail.webm" poster="assets/astra_ppo_foam_fail_poster.jpg" muted loop playsinline preload="none"></video><figcaption>PPO policy on foam: tips over.</figcaption></figure>
-      <figure class="fig"><video src="assets/astra_supermimic_foam.webm" poster="assets/astra_supermimic_foam_poster.jpg" muted loop playsinline preload="none"></video><figcaption>SuperMimic policy on foam: walks.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_pace_leg.webm" data-poster="assets/astra_pace_leg_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Actuator identification (PACE): chirp excitation on one leg.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_ppo_foam_fail.webm" data-poster="assets/astra_ppo_foam_fail_poster.jpg" muted loop playsinline preload="none"></video><figcaption>PPO policy on foam: tips over.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_supermimic_foam.webm" data-poster="assets/astra_supermimic_foam_poster.jpg" muted loop playsinline preload="none"></video><figcaption>SuperMimic policy on foam: walks.</figcaption></figure>
     </div>
 
     <p class="sub">Motion and tests</p>
@@ -222,16 +222,16 @@ figure.fig video{cursor:pointer}
       <p>I also wrote the control software, with safety monitoring built in from the start, and a physics simulation of the robot that I validated against the real hardware.</p>
     </div>
     <div class="g4">
-      <figure class="fig"><video src="assets/astra_backward.mp4" poster="assets/astra_backward_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Walking backward.</figcaption></figure>
-      <figure class="fig"><video src="assets/astra_left.mp4" poster="assets/astra_left_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Moving sideways to the left.</figcaption></figure>
-      <figure class="fig"><video src="assets/astra_right.mp4" poster="assets/astra_right_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Moving sideways to the right.</figcaption></figure>
-      <figure class="fig"><video src="assets/astra_turn.webm?v=2" poster="assets/astra_turn_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Turning in place.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_backward.mp4" data-poster="assets/astra_backward_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Walking backward.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_left.mp4" data-poster="assets/astra_left_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Moving sideways to the left.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_right.mp4" data-poster="assets/astra_right_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Moving sideways to the right.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_turn.webm?v=2" data-poster="assets/astra_turn_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Turning in place.</figcaption></figure>
     </div>
     <div class="g4">
-      <figure class="fig"><video src="assets/astra_assembly.mp4" poster="assets/astra_assembly_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Assembling the robot.</figcaption></figure>
-      <figure class="fig"><video src="assets/leg_ik.mp4" poster="assets/leg_ik_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Single-leg test: inverse kinematics along x, y and z.</figcaption></figure>
-      <figure class="fig"><video src="assets/actuator_accuracy.mp4" poster="assets/actuator_accuracy_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Actuator test: position accuracy after 10 revolutions.</figcaption></figure>
-      <figure class="fig"><video src="assets/actuator_speed.mp4" poster="assets/actuator_speed_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Actuator test: speed.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_assembly.mp4" data-poster="assets/astra_assembly_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Assembling the robot.</figcaption></figure>
+      <figure class="fig"><video src="assets/leg_ik.mp4" data-poster="assets/leg_ik_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Single-leg test: inverse kinematics along x, y and z.</figcaption></figure>
+      <figure class="fig"><video src="assets/actuator_accuracy.mp4" data-poster="assets/actuator_accuracy_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Actuator test: position accuracy after 10 revolutions.</figcaption></figure>
+      <figure class="fig"><video src="assets/actuator_speed.mp4" data-poster="assets/actuator_speed_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Actuator test: speed.</figcaption></figure>
     </div>
   </div>
   <div class="more-wrap">
@@ -259,9 +259,9 @@ figure.fig video{cursor:pointer}
   </div>
   
   <div class="gallery cr-gallery">
-    <figure class="fig"><img src="assets/course_robot_assembled.jpg" alt="Assembled course robot"><figcaption>The assembled robot.</figcaption></figure>
-    <figure class="fig"><img src="assets/course_robot_internals.jpg" alt="Robot internals"><figcaption>Inside the chassis, from the assembly manual.</figcaption></figure>
-    <figure class="fig"><img class="contain" src="assets/course_robot_gui.jpg" alt="Control GUI"><figcaption>Control GUI with live LiDAR scan.</figcaption></figure>
+    <figure class="fig"><img loading="lazy" decoding="async" src="assets/course_robot_assembled.jpg" alt="Assembled course robot"><figcaption>The assembled robot.</figcaption></figure>
+    <figure class="fig"><img loading="lazy" decoding="async" src="assets/course_robot_internals.jpg" alt="Robot internals"><figcaption>Inside the chassis, from the assembly manual.</figcaption></figure>
+    <figure class="fig"><img loading="lazy" decoding="async" class="contain" src="assets/course_robot_gui.jpg" alt="Control GUI"><figcaption>Control GUI with live LiDAR scan.</figcaption></figure>
   </div>
 </div></section>
 
@@ -279,7 +279,7 @@ figure.fig video{cursor:pointer}
         <div class="stat"><b>~70%</b><span>coverage in about 2 min</span></div>
       </div>
     </div>
-    <figure class="fig"><video class="video-loc" src="assets/localization.mp4" poster="assets/localization_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Full coverage run: live GUI with the map and position estimate (top), the robot seen from above (bottom).</figcaption></figure>
+    <figure class="fig"><video class="video-loc" src="assets/localization.mp4" data-poster="assets/localization_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Full coverage run: live GUI with the map and position estimate (top), the robot seen from above (bottom).</figcaption></figure>
   </div>
 </div></section>
 
@@ -293,13 +293,13 @@ figure.fig video{cursor:pointer}
       <p>My bachelor's thesis robot was the third quadruped I built, after two earlier personal prototypes. Its leg design and gait were inspired by animal biomechanics.</p>
       <p>I implemented the inverse kinematics in C on a Raspberry Pi, with posture and balance control on an Arduino. Each robot taught me something that went into the next one, and the lessons from all three shaped Astra.</p>
     </div>
-    <figure class="fig"><video class="video-padova" src="assets/padova_quadruped.mp4" poster="assets/padova_quadruped_poster.jpg" muted loop playsinline preload="none"></video><figcaption>The thesis quadruped.</figcaption></figure>
+    <figure class="fig"><video class="video-padova" src="assets/padova_quadruped.mp4" data-poster="assets/padova_quadruped_poster.jpg" muted loop playsinline preload="none"></video><figcaption>The thesis quadruped.</figcaption></figure>
   </div>
   <p class="sub inline">From the thesis</p>
   <div class="gallery">
-    <figure class="fig"><img class="contain" src="assets/thesis_poses.jpg" alt="Seated and standing poses"><figcaption>Seated and standing poses, side and front view.</figcaption></figure>
-    <figure class="fig"><img class="contain" src="assets/thesis_ik.jpg" alt="Leg inverse kinematics geometry"><figcaption>Leg inverse kinematics: geometry in the two planes.</figcaption></figure>
-    <figure class="fig"><img class="contain" src="assets/thesis_moves.jpg" alt="Implemented movements"><figcaption>The movements implemented: forward, backward and rotation.</figcaption></figure>
+    <figure class="fig"><img loading="lazy" decoding="async" class="contain" src="assets/thesis_poses.jpg" alt="Seated and standing poses"><figcaption>Seated and standing poses, side and front view.</figcaption></figure>
+    <figure class="fig"><img loading="lazy" decoding="async" class="contain" src="assets/thesis_ik.jpg" alt="Leg inverse kinematics geometry"><figcaption>Leg inverse kinematics: geometry in the two planes.</figcaption></figure>
+    <figure class="fig"><img loading="lazy" decoding="async" class="contain" src="assets/thesis_moves.jpg" alt="Implemented movements"><figcaption>The movements implemented: forward, backward and rotation.</figcaption></figure>
   </div>
 </div></section>
 
@@ -317,17 +317,17 @@ figure.fig video{cursor:pointer}
         <div class="stat"><b>2</b><span>laser gates</span></div>
       </div>
     </div>
-    <figure class="fig"><img class="contain" src="assets/tank_arcade.jpg" alt="Arcade cabinet with four joystick controllers"><figcaption>The arcade cabinet and its four controllers.</figcaption></figure>
+    <figure class="fig"><img loading="lazy" decoding="async" class="contain" src="assets/tank_arcade.jpg" alt="Arcade cabinet with four joystick controllers"><figcaption>The arcade cabinet and its four controllers.</figcaption></figure>
   </div>
   <p class="sub inline">Coin acceptor</p>
   <div class="gallery tank-g">
-    <figure class="fig"><img class="contain dark" src="assets/tank_coin_cad.jpg" alt="Coin acceptor CAD"><figcaption>Coin acceptor design: sensors, servo and the two exits.</figcaption></figure>
-    <figure class="fig"><img class="contain" src="assets/tank_coin_inside.jpg" alt="Coin acceptor inside the cabinet"><figcaption>Built and wired inside the cabinet.</figcaption></figure>
-    <figure class="fig"><img class="contain" src="assets/tank_coin_circuit.jpg" alt="Coin acceptor circuit"><figcaption>Circuit: Arduino UNO, two lasers, sensors and servo.</figcaption></figure>
+    <figure class="fig"><img loading="lazy" decoding="async" class="contain dark" src="assets/tank_coin_cad.jpg" alt="Coin acceptor CAD"><figcaption>Coin acceptor design: sensors, servo and the two exits.</figcaption></figure>
+    <figure class="fig"><img loading="lazy" decoding="async" class="contain" src="assets/tank_coin_inside.jpg" alt="Coin acceptor inside the cabinet"><figcaption>Built and wired inside the cabinet.</figcaption></figure>
+    <figure class="fig"><img loading="lazy" decoding="async" class="contain" src="assets/tank_coin_circuit.jpg" alt="Coin acceptor circuit"><figcaption>Circuit: Arduino UNO, two lasers, sensors and servo.</figcaption></figure>
   </div>
   <div class="tank-pair">
-    <figure class="fig"><video src="assets/tank_coin_cad.webm" poster="assets/tank_coin_cad_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Exploded view of the coin acceptor in CAD.</figcaption></figure>
-    <figure class="fig"><img class="contain" src="assets/tank_coin_accuracy.jpg" alt="Coin transit time analysis"><figcaption>Beam transit time by coin type, 50 coins each.</figcaption></figure>
+    <figure class="fig"><video src="assets/tank_coin_cad.webm" data-poster="assets/tank_coin_cad_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Exploded view of the coin acceptor in CAD.</figcaption></figure>
+    <figure class="fig"><img loading="lazy" decoding="async" class="contain" src="assets/tank_coin_accuracy.jpg" alt="Coin transit time analysis"><figcaption>Beam transit time by coin type, 50 coins each.</figcaption></figure>
   </div>
 </div></section>
 
@@ -348,6 +348,16 @@ figure.fig video{cursor:pointer}
   Matteo Piras · New York, NY · <a href="mailto:mp7471@nyu.edu">mp7471@nyu.edu</a> · <a href="assets/Matteo_Piras_Resume.pdf?v=4" data-goatcounter-click="resume-pdf" data-goatcounter-title="Resume PDF">Resume</a>
 </div></footer>
 
+<script>
+(function () {
+  var vs = document.querySelectorAll('video[data-poster]');
+  if (!('IntersectionObserver' in window)) { vs.forEach(function (v) { v.poster = v.dataset.poster; }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.poster = e.target.dataset.poster; io.unobserve(e.target); } });
+  }, { rootMargin: '600px 0px' });
+  vs.forEach(function (v) { io.observe(v); });
+})();
+</script>
 <script>
 (function () {
   var btn = document.getElementById('astra-more-btn');
