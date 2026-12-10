@@ -121,6 +121,11 @@ figure.fig video{cursor:pointer}
 .cr-text .points li{break-inside:avoid}
 .cr-gallery{grid-template-columns:repeat(3,1fr);margin-top:26px}
 @media (max-width:820px){.cr-text .points{columns:1}.cr-gallery{grid-template-columns:1fr}}
+.tank-g{grid-template-columns:repeat(3,1fr)}
+.tank-pair{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+.tank-pair .fig video{aspect-ratio:2940/1164;max-height:none;object-fit:cover;background:#353535}
+.tank-pair .fig img{aspect-ratio:auto}
+@media (max-width:820px){.tank-g,.tank-pair{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -133,6 +138,7 @@ figure.fig video{cursor:pointer}
     <li><a href="#course-robot">Course Robot</a></li>
     <li><a href="#localization">Localization</a></li>
     <li><a href="#padova">Earlier Quadrupeds</a></li>
+    <li><a href="#tank-game">Tank Game</a></li>
     <li><a href="#experience">Experience</a></li>
   </ul>
 </div></nav>
@@ -293,6 +299,34 @@ figure.fig video{cursor:pointer}
     <figure class="fig"><img class="contain" src="assets/thesis_poses.jpg" alt="Seated and standing poses"><figcaption>Seated and standing poses, side and front view.</figcaption></figure>
     <figure class="fig"><img class="contain" src="assets/thesis_ik.jpg" alt="Leg inverse kinematics geometry"><figcaption>Leg inverse kinematics: geometry in the two planes.</figcaption></figure>
     <figure class="fig"><img class="contain" src="assets/thesis_moves.jpg" alt="Implemented movements"><figcaption>The movements implemented: forward, backward and rotation.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="project" id="tank-game"><div class="wrap">
+  <p class="tag">Course project · NYU Tandon</p>
+  <h2>Arcade tank game with a coin acceptor</h2>
+  <p class="meta">Spring 2026 · ROB-GY 6103 Advanced Mechatronics · Team of three, with Kamil Imam and Luca Macesanu</p>
+  <div class="grid2">
+    <div class="text">
+      <p>A four-player arcade tank game built around an Arduino Mega, with custom 4-axis joystick controllers on SPI, a colour screen driven over NTSC, two-channel audio and a coin acceptor.</p>
+      <p>I built the coin acceptor. A dedicated Arduino UNO times how long each coin interrupts two laser beams, one read by a phototransistor and one by a photoresistor, and classifies quarters, nickels and dimes by diameter; a servo routes each coin to the accepted-coins box or back out through the ejection slot.</p>
+      <div class="stats">
+        <div class="stat"><b>91.3%</b><span>coins classified correctly (137 of 150)</span></div>
+        <div class="stat"><b>3</b><span>coin types</span></div>
+        <div class="stat"><b>2</b><span>laser gates</span></div>
+      </div>
+    </div>
+    <figure class="fig"><img class="contain" src="assets/tank_arcade.jpg" alt="Arcade cabinet with four joystick controllers"><figcaption>The arcade cabinet and its four controllers.</figcaption></figure>
+  </div>
+  <p class="sub inline">Coin acceptor</p>
+  <div class="gallery tank-g">
+    <figure class="fig"><img class="contain dark" src="assets/tank_coin_cad.jpg" alt="Coin acceptor CAD"><figcaption>Coin acceptor design: sensors, servo and the two exits.</figcaption></figure>
+    <figure class="fig"><img src="assets/tank_coin_inside.jpg" alt="Coin acceptor inside the cabinet"><figcaption>Built and wired inside the cabinet.</figcaption></figure>
+    <figure class="fig"><img class="contain" src="assets/tank_coin_circuit.jpg" alt="Coin acceptor circuit"><figcaption>Circuit: Arduino UNO, two lasers, sensors and servo.</figcaption></figure>
+  </div>
+  <div class="tank-pair">
+    <figure class="fig"><video src="assets/tank_coin_cad.webm" poster="assets/tank_coin_cad_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Exploded view of the coin acceptor in CAD.</figcaption></figure>
+    <figure class="fig"><img class="contain" src="assets/tank_coin_accuracy.jpg" alt="Coin transit time analysis"><figcaption>Beam transit time by coin type, 50 coins each.</figcaption></figure>
   </div>
 </div></section>
 
