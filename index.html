@@ -375,11 +375,11 @@ figure.fig video{cursor:pointer}
     v.addEventListener('pause', function () { clearTimeout(t); });
   });
   if (!('IntersectionObserver' in window)) return;
-  var more = document.querySelectorAll('#astra-more video');
+  var more = document.querySelectorAll('figure.fig video:not([autoplay])');
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       var v = e.target;
-      if (e.isIntersecting && v.closest('.more-content.is-open')) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      if (e.isIntersecting && (!v.closest('.more-content') || v.closest('.more-content.is-open'))) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
       else if (!e.isIntersecting && !v.controls) v.pause();
     });
   }, { threshold: 0.35 });
