@@ -319,6 +319,7 @@ figure.fig video{cursor:pointer}
     </div>
     <figure class="fig"><img loading="lazy" decoding="async" class="contain" src="assets/tank_arcade.jpg" alt="Arcade cabinet with four joystick controllers"><figcaption>The arcade cabinet and its four controllers.</figcaption></figure>
   </div>
+  <div id="tank-more" class="more-content">
   <p class="sub inline">Coin acceptor</p>
   <div class="gallery tank-g">
     <figure class="fig"><img loading="lazy" decoding="async" class="contain dark" src="assets/tank_coin_cad.jpg" alt="Coin acceptor CAD"><figcaption>Coin acceptor design: sensors, servo and the two exits.</figcaption></figure>
@@ -328,6 +329,13 @@ figure.fig video{cursor:pointer}
   <div class="tank-pair">
     <figure class="fig"><video src="assets/tank_coin_cad.webm" data-poster="assets/tank_coin_cad_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Exploded view of the coin acceptor in CAD.</figcaption></figure>
     <figure class="fig"><img loading="lazy" decoding="async" class="contain" src="assets/tank_coin_accuracy.jpg" alt="Coin transit time analysis"><figcaption>Beam transit time by coin type, 50 coins each.</figcaption></figure>
+  </div>
+  </div>
+  <div class="more-wrap">
+    <button type="button" class="btn-more" id="tank-more-btn" aria-expanded="false" aria-controls="tank-more">
+      <span class="label">More</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </button>
   </div>
 </div></section>
 
@@ -434,12 +442,26 @@ figure.fig video{cursor:pointer}
     });
   }, { threshold: 0.35 });
   more.forEach(function (v) { v.muted = true; io.observe(v); });
-  var btn = document.getElementById('astra-more-btn');
-  if (btn) btn.addEventListener('click', function () {
-    setTimeout(function () { more.forEach(function (v) { io.unobserve(v); io.observe(v); }); }, 50);
+  document.querySelectorAll('.btn-more').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setTimeout(function () { more.forEach(function (v) { io.unobserve(v); io.observe(v); }); }, 50);
+    });
   });
 })();
 </script>
 <script data-goatcounter="https://matteopiras.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  var btn = document.getElementById('tank-more-btn'), box = document.getElementById('tank-more');
+  if (!btn || !box) return;
+  var label = btn.querySelector('.label');
+  btn.addEventListener('click', function () {
+    var open = box.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    label.textContent = open ? 'Less' : 'More';
+    if (!open) { box.querySelectorAll('video').forEach(function (v) { v.pause(); }); btn.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  });
+})();
+</script>
 </body>
 </html>
