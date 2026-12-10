@@ -122,8 +122,8 @@ figure.fig video{cursor:pointer}
 .cr-gallery{grid-template-columns:repeat(3,1fr);margin-top:26px}
 @media (max-width:820px){.cr-text .points{columns:1}.cr-gallery{grid-template-columns:1fr}}
 .tank-g{grid-template-columns:repeat(3,1fr)}
-.tank-pair{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
-.tank-pair .fig video{aspect-ratio:2940/1164;max-height:none;object-fit:cover;background:#353535}
+.tank-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:18px;margin-top:18px;align-items:start}
+.tank-pair .fig video{aspect-ratio:1280/792;max-height:none;object-fit:cover;background:#353535}
 .tank-pair .fig img{aspect-ratio:auto}
 @media (max-width:820px){.tank-g,.tank-pair{grid-template-columns:1fr}}
 @media (max-width:820px){.g3{grid-template-columns:1fr}#tank-game .stats{grid-template-columns:repeat(3,1fr);gap:10px}#tank-game .stat{padding:12px}#tank-game .stat b{font-size:20px}#tank-game .stat span{display:block;line-height:1.35;margin-top:4px}.gallery.c5 .fig:first-child{grid-column:1/-1}}
@@ -313,12 +313,12 @@ figure.fig video{cursor:pointer}
       <p>I did the mechanical design of the whole system: the arcade cabinet, the four controllers with their 4-axis joysticks, and the coin acceptor.</p>
       <p>I also built the coin acceptor. A dedicated Arduino UNO times how long each coin interrupts two laser beams, one read by a phototransistor and one by a photoresistor, and classifies quarters, nickels and dimes by diameter; a servo routes each coin to the accepted-coins box or back out through the ejection slot.</p>
       <div class="stats">
-        <div class="stat"><b>91.3%</b><span>coins classified correctly (137 of 150)</span></div>
+        <div class="stat"><b>91.3%</b><span>coin accuracy, 137 of 150</span></div>
         <div class="stat"><b>3</b><span>coin types</span></div>
         <div class="stat"><b>2</b><span>laser gates</span></div>
       </div>
     </div>
-    <figure class="fig"><img loading="lazy" decoding="async" class="contain" src="assets/tank_arcade.jpg" alt="Arcade cabinet with four joystick controllers"><figcaption>The arcade cabinet and its four controllers.</figcaption></figure>
+    <figure class="fig"><img loading="lazy" decoding="async" class="contain" src="assets/tank_arcade.jpg?v=2" alt="Arcade cabinet with four joystick controllers"><figcaption>The arcade cabinet and its four controllers.</figcaption></figure>
   </div>
   <div id="tank-more" class="more-content">
   <p class="sub inline">Coin acceptor</p>
@@ -328,7 +328,7 @@ figure.fig video{cursor:pointer}
     <figure class="fig"><img loading="lazy" decoding="async" class="contain" src="assets/tank_coin_circuit.jpg" alt="Coin acceptor circuit"><figcaption>Circuit: Arduino UNO, two lasers, sensors and servo.</figcaption></figure>
   </div>
   <div class="tank-pair">
-    <figure class="fig"><video src="assets/tank_coin_cad.webm" data-poster="assets/tank_coin_cad_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Exploded view of the coin acceptor in CAD.</figcaption></figure>
+    <figure class="fig"><video src="assets/tank_coin_cad.webm?v=2" data-poster="assets/tank_coin_cad_poster.jpg?v=2" muted loop playsinline preload="none"></video><figcaption>Exploded view of the coin acceptor in CAD.</figcaption></figure>
     <figure class="fig"><img loading="lazy" decoding="async" class="contain" src="assets/tank_coin_accuracy.jpg" alt="Coin transit time analysis"><figcaption>Beam transit time by coin type, 50 coins each.</figcaption></figure>
   </div>
   </div>
