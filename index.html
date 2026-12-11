@@ -134,7 +134,7 @@ figure.fig video{cursor:pointer}
  section:not(.m-open) .m-collapse{display:none}
  .more-content .gallery,.m-collapse .gallery,.cr-gallery{grid-template-columns:1fr 1fr!important;gap:12px}
  .more-content .gallery .fig figcaption,.m-collapse .fig figcaption{font-size:12px}
- #astra:not(.m-open) .trio .fig:not(:nth-child(2)){display:none}
+ #astra:not(.m-open) .trio .fig:nth-child(n+2){display:none}
  section:not(.m-open) .m-hide{display:none}
  .more-content .gallery .fig:last-child:nth-child(odd),.m-collapse .gallery .fig:last-child:nth-child(odd),.cr-gallery .fig:last-child:nth-child(odd){grid-column:1/-1}
 }
@@ -159,7 +159,7 @@ figure.fig video{cursor:pointer}
   <h1>Matteo Piras</h1>
   <p class="lead">Mechatronics and robotics engineer, M.S. at NYU Tandon (December 2026). I work across mechanical design, electronics and control.</p>
   <div class="btns">
-    <a class="btn primary" href="assets/Matteo_Piras_Resume.pdf?v=5" data-goatcounter-click="resume-pdf" data-goatcounter-title="Resume PDF">Resume (PDF)</a>
+    <a class="btn primary" href="assets/Matteo_Piras_Resume.pdf?v=6" data-goatcounter-click="resume-pdf" data-goatcounter-title="Resume PDF">Resume (PDF)</a>
     <a class="btn" href="mailto:mp7471@nyu.edu">mp7471@nyu.edu</a>
   </div>
   <div class="facts">
@@ -176,11 +176,11 @@ figure.fig video{cursor:pointer}
   <p class="meta">December 2025 – present · CREO Lab, NYU · Advisor: Prof. Chris Clark · Co-advisor: Prof. Ludovic Righetti</p>
   <div class="main-media">
     <div class="duo">
-      <figure class="fig"><video src="assets/astra_walk.webm" poster="assets/astra_walk_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Walking forward.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_run.webm" poster="assets/astra_run_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Running.</figcaption></figure>
       <figure class="fig"><video class="video-wide" src="assets/astra_drop_compare.webm?v=3" poster="assets/astra_drop_compare_poster.jpg?v=2" muted loop playsinline preload="none"></video><figcaption>Drop comparison: PID bounce (left) vs. active braking (right).</figcaption></figure>
     </div>
     <div class="trio">
-      <figure class="fig"><video src="assets/astra_stand.webm?v=2" poster="assets/astra_stand_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Standing up and controlling body roll, pitch and yaw.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_jump.webm" poster="assets/astra_jump_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Jumping, all four feet off the ground (half speed).</figcaption></figure>
       <figure class="fig"><video src="assets/astra_supermimic_walk.webm?v=2" poster="assets/astra_supermimic_walk_poster.jpg?v=2" muted loop playsinline preload="none"></video><figcaption>Learned policy (SuperMimic) walking.</figcaption></figure>
       <figure class="fig"><video src="assets/astra_curve.webm?v=2" poster="assets/astra_curve_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Trotting along a curved path.</figcaption></figure>
     </div>
@@ -189,7 +189,7 @@ figure.fig video{cursor:pointer}
     <div class="text">
       <p>Astra is a 12-degree-of-freedom, 19 kg quadruped I am designing and building on my own, from the actuators to the control software, to run, jump and eventually backflip, at about a third of the cost of a comparable commercial robot.</p>
       <p class="m-hide">Everything on Astra is designed and manufactured from scratch. Every joint is driven by a custom brushless actuator with a 10:1 cycloidal reducer, giving the torque, speed and backdrivability dynamic motion needs.</p>
-      <p class="m-hide">Astra now stands up on its own, controls its body roll, pitch and yaw, and walks forward, backward, sideways and along curved paths, and has started walking with a learned policy. Next come dynamic gaits: running, jumping and backflips.</p>
+      <p class="m-hide">Astra now stands up on its own, controls its body roll, pitch and yaw, and walks forward, backward, sideways and along curved paths, also with a learned policy. It has now started running and jumping; next comes the backflip.</p>
     </div>
     <div>
       <div class="stats">
@@ -232,11 +232,15 @@ figure.fig video{cursor:pointer}
     <div class="more-text">
       <p>I also wrote the control software, with safety monitoring built in from the start, and a physics simulation of the robot that I validated against the real hardware.</p>
     </div>
-    <div class="g4">
+    <div class="g3">
+      <figure class="fig"><video src="assets/astra_walk.webm" data-poster="assets/astra_walk_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Walking forward.</figcaption></figure>
       <figure class="fig"><video src="assets/astra_backward.mp4" data-poster="assets/astra_backward_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Walking backward.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_turn.webm?v=2" data-poster="assets/astra_turn_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Turning in place.</figcaption></figure>
+    </div>
+    <div class="g3">
       <figure class="fig"><video src="assets/astra_left.mp4" data-poster="assets/astra_left_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Moving sideways to the left.</figcaption></figure>
       <figure class="fig"><video src="assets/astra_right.mp4" data-poster="assets/astra_right_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Moving sideways to the right.</figcaption></figure>
-      <figure class="fig"><video src="assets/astra_turn.webm?v=2" data-poster="assets/astra_turn_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Turning in place.</figcaption></figure>
+      <figure class="fig"><video src="assets/astra_stand.webm?v=2" data-poster="assets/astra_stand_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Standing up and controlling body roll, pitch and yaw.</figcaption></figure>
     </div>
     <div class="g4">
       <figure class="fig"><video src="assets/astra_assembly.mp4" data-poster="assets/astra_assembly_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Assembling the robot.</figcaption></figure>
@@ -381,7 +385,7 @@ figure.fig video{cursor:pointer}
 </div></section>
 
 <footer><div class="wrap">
-  Matteo Piras · New York, NY · <a href="mailto:mp7471@nyu.edu">mp7471@nyu.edu</a> · <a href="assets/Matteo_Piras_Resume.pdf?v=5" data-goatcounter-click="resume-pdf" data-goatcounter-title="Resume PDF">Resume</a>
+  Matteo Piras · New York, NY · <a href="mailto:mp7471@nyu.edu">mp7471@nyu.edu</a> · <a href="assets/Matteo_Piras_Resume.pdf?v=6" data-goatcounter-click="resume-pdf" data-goatcounter-title="Resume PDF">Resume</a>
 </div></footer>
 
 <script>
