@@ -138,6 +138,21 @@ figure.fig video{cursor:pointer}
  section:not(.m-open) .m-hide{display:none}
  .more-content .gallery .fig:last-child:nth-child(odd),.m-collapse .gallery .fig:last-child:nth-child(odd),.cr-gallery .fig:last-child:nth-child(odd){grid-column:1/-1}
 }
+@keyframes skel{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@keyframes moreIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+ .fig video.loading,.fig img.loading{background:linear-gradient(90deg,#d9d4ca 25%,#ece8e1 50%,#d9d4ca 75%)!important;background-size:200% 100%!important;animation:skel 1.3s linear infinite}
+ .fig video,.fig img{transition:opacity .35s ease}
+ .fig video.loading{opacity:.85}
+ .js-motion .rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+ .js-motion .rv.in{opacity:1;transform:none}
+ .more-content.is-open,section.m-open .m-collapse,section.m-open .m-hide{animation:moreIn .35s ease}
+ .stat b.pop{animation:moreIn .45s ease}
+ @media (max-width:820px){
+  nav ul{display:flex!important;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s;pointer-events:none}
+  nav.open ul{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .22s ease,visibility 0s;pointer-events:auto}
+ }
+}
 </style>
 </head>
 <body>
@@ -510,6 +525,54 @@ figure.fig video{cursor:pointer}
     label.textContent = open ? 'Less' : 'More';
     if (!open) { box.querySelectorAll('video').forEach(function (v) { v.pause(); }); btn.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
   });
+})();
+</script>
+<script id="motion-js">
+(function () {
+  if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js-motion');
+  /* skeleton until poster or first frame is ready */
+  function ready(el) { el.classList.remove('loading'); }
+  function watchVideo(v) {
+    var src = v.getAttribute('poster');
+    if (!src) return;
+    var im = new Image(); im.onload = im.onerror = function () { ready(v); }; im.src = src;
+  }
+  document.querySelectorAll('.fig video').forEach(function (v) {
+    v.classList.add('loading');
+    v.addEventListener('loadeddata', function () { ready(v); });
+    if (v.getAttribute('poster')) watchVideo(v);
+    else new MutationObserver(function (m, o) { if (v.getAttribute('poster')) { watchVideo(v); o.disconnect(); } }).observe(v, { attributes: true, attributeFilter: ['poster'] });
+  });
+  document.querySelectorAll('.fig img').forEach(function (im) {
+    if (im.complete && im.naturalWidth) return;
+    im.classList.add('loading');
+    im.addEventListener('load', function () { ready(im); }); im.addEventListener('error', function () { ready(im); });
+  });
+  if (!('IntersectionObserver' in window)) return;
+  /* text reveal */
+  var rv = document.querySelectorAll('section .tag, section h2, section .meta, section .text > p, section .more-text, section .stats, section ul.points, .exp-item');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  rv.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
+  /* number pop-in */
+  var re = /^([~≤]?)(\d+(?:\.\d+)?)(\s?(?:kg|cm|°|%|Nm|Hz|rpm|mm)?)$/;
+  var nio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return; nio.unobserve(e.target);
+      var b = e.target, m = b.textContent.trim().match(re); b.classList.add('pop');
+      if (!m) return;
+      var target = parseFloat(m[2]), dec = (m[2].split('.')[1] || '').length, t0 = null, dur = 800;
+      function step(t) {
+        if (!t0) t0 = t; var k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
+        b.textContent = m[1] + (target * ease).toFixed(dec) + m[3];
+        if (k < 1) requestAnimationFrame(step); else b.textContent = m[1] + m[2] + m[3];
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('.stat b').forEach(function (b) { nio.observe(b); });
 })();
 </script>
 </body>
