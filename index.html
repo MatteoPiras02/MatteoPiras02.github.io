@@ -153,6 +153,12 @@ figure.fig video{cursor:pointer}
   nav.open ul{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .22s ease,visibility 0s;pointer-events:auto}
  }
 }
+.stat b{white-space:nowrap}
+.stat span{display:block;line-height:1.35;margin-top:4px}
+#astra .grid2 .stat{padding:14px 12px}
+#astra .grid2 .stat b{font-size:clamp(20px,1.65vw,23px)}
+.grid2.vert figcaption{align-self:stretch}
+@media (min-width:821px){.grid2.vert .fig{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -235,7 +241,7 @@ figure.fig video{cursor:pointer}
     <p class="sub">Learning-based control</p>
     <div class="more-text">
       <p>Alongside the hand-tuned gaits, we are training learned locomotion policies for Astra. We first identified the real actuators with PACE, fitting the simulator's joint friction, inertia and delay to hardware measurements. A standard PPO policy trained in that simulator stood on a hard floor but tipped over on soft foam.</p>
-      <p>SuperMimic, which learns to imitate Astra's own recorded gaits through a learned world model, held its stance and walked on both foam and hard floor. The biggest gains came from modelling the real robot, including its rear-heavy centre of mass, not from reward tuning.</p>
+      <p>SuperMimic, which learns to imitate Astra's own recorded gaits through a learned world model, held its stance and walked on both foam and hard floor. The biggest gains came from modeling the real robot, including its rear-heavy center of mass, not from reward tuning.</p>
     </div>
     <div class="g3">
       <figure class="fig"><video src="assets/astra_pace_leg.webm" data-poster="assets/astra_pace_leg_poster.jpg" muted loop playsinline preload="none"></video><figcaption>Actuator identification (PACE): chirp excitation on one leg.</figcaption></figure>
@@ -355,7 +361,7 @@ figure.fig video{cursor:pointer}
   <p class="meta">Spring 2026 · ROB-GY 6103 Advanced Mechatronics · Team of three, with Kamil Imam and Luca Macesanu</p>
   <div class="grid2">
     <div class="text">
-      <p>A four-player arcade tank game built around an Arduino Mega, with custom 4-axis joystick controllers on SPI, a colour screen driven over NTSC, two-channel audio and a coin acceptor.</p>
+      <p>A four-player arcade tank game built around an Arduino Mega, with custom 4-axis joystick controllers on SPI, a color screen driven over NTSC, two-channel audio and a coin acceptor.</p>
       <p>I did the mechanical design of the whole system: the arcade cabinet, the four controllers with their 4-axis joysticks, and the coin acceptor.</p>
       <p class="m-hide">I also built the coin acceptor. A dedicated Arduino UNO times how long each coin interrupts two laser beams, one read by a phototransistor and one by a photoresistor, and classifies quarters, nickels and dimes by diameter; a servo routes each coin to the accepted-coins box or back out through the ejection slot.</p>
       <div class="stats">
@@ -407,6 +413,14 @@ figure.fig video{cursor:pointer}
   Matteo Piras · New York, NY · <a href="mailto:mp7471@nyu.edu">mp7471@nyu.edu</a> · <a href="assets/Matteo_Piras_Resume.pdf?v=7" data-goatcounter-click="resume-pdf" data-goatcounter-title="Resume PDF">Resume</a>
 </div></footer>
 
+<script id="mp4-fallback">
+(function () {
+  /* older iPhones and Safari cannot play WebM: switch to the MP4 copy */
+  var t = document.createElement('video');
+  if (t.canPlayType && t.canPlayType('video/webm; codecs="vp9"')) return;
+  document.querySelectorAll('video[src*=".webm"]').forEach(function (v) { v.setAttribute('src', v.getAttribute('src').replace('.webm', '.mp4')); });
+})();
+</script>
 <script>
 (function () {
   document.querySelectorAll('.btn-more').forEach(function (b) {
@@ -458,6 +472,7 @@ figure.fig video{cursor:pointer}
     var cap = v.parentElement.querySelector('figcaption');
     if (!cap || !v.addTextTrack || typeof VTTCue === 'undefined') return;
     var text = cap.textContent.trim();
+    v.setAttribute('aria-label', text);
     var learned = /SuperMimic|learned policy/i.test(text);
     var t = v.addTextTrack('captions', 'Description', 'en');
     var c = new VTTCue(0, 1e6, learned ? '<c.learned>' + text + '</c>' : text);
@@ -500,6 +515,7 @@ figure.fig video{cursor:pointer}
     v.addEventListener('play', function () { if (v.controls) hide(); });
     v.addEventListener('pause', function () { clearTimeout(t); });
   });
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { vids.forEach(function (v) { v.controls = true; }); return; }
   if (!('IntersectionObserver' in window)) return;
   var more = document.querySelectorAll('figure.fig video:not([autoplay])');
   var io = new IntersectionObserver(function (es) {
